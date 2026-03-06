@@ -2,8 +2,8 @@ import './App.css';
 import { Route, Routes, Navigate } from 'react-router-dom';
 import Home from './pages/home';
 import Layout from './components/layout';
-import Discticts from './pages/districts';
-import Disctict from './pages/district';
+import Categories from './pages/categories';
+import Category from './pages/category';
 import Place from './pages/place';
 import NotFound from './pages/notfound';
 
@@ -12,14 +12,21 @@ function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="districts" element={<Discticts />} />
-        <Route path="districts/:districtId" element={<Disctict />} />
-        <Route path="districts/:districtId/places/:placeId" element={<Place />} />
+        <Route path="categories" element={<Categories />} />
+        <Route path="categories/:categoryId" element={<Category />} />
+        <Route path="categories/:categoryId/places/:placeId" element={<Place />} />
+        <Route path="favorites" />
+        <Route path="about" />
         <Route path="home" element={<Navigate to="/" replace />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );
 }
+
+// Главная (/) — приветствие и статистика
+// Категории мест (/categories) — список категорий (парки, музеи, рестораны)
+// Избранное (/favorites) — места, которые пользователь добавил в избранное
+// О приложении (/about) — информация о приложении
 
 export default App;

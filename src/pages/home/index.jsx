@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import './styles.css';
+
 function Home() {
   return (
     <div className="home">
       <div className="hero">
         <h1>Добро пожаловать в наш город!</h1>
         <p>Откройте для себя удивительные места и достопримечательности</p>
-        <Link to="/districts" className="cta-button">
-          Исследовать районы →
+        <Link to="/categories" className="cta-button">
+          Исследовать достопримечательности →
         </Link>
       </div>
       <div className="features">

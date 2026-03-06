@@ -1,24 +1,25 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { districtsData } from '../../data.js';
+import { initialCategories } from '../../data.js';
 
-function District() {
-  const { districtId } = useParams();
-  const district = districtsData.find((district) => district.id === districtId);
+function Category() {
+  const { categoryId } = useParams();
+  const category = initialCategories.find((category) => category.id === categoryId);
   return (
     <div className="district-page">
       <div className="district-header">
-        <Link to="/districts" className="back-link">
-          ← Назад к районам
+        <Link to="/categories" className="back-link">
+          ← Назад к категориям
         </Link>
-        <h1>{district.name}</h1>
-        <p className="district-description">{district.description}</p>
+        <h1>
+          {category.icon} {category.name}
+        </h1>
       </div>
       <div className="places-section">
-        <h2>Достопримечательности района</h2>
+        <h2>Достопримечательности</h2>
         <div className="places-grid">
-          {district.places.map((place) => (
+          {category.places.map((place) => (
             <Link
-              to={`/districts/${districtId}/places/${place.id}`}
+              to={`/categories/${categoryId}/places/${place.id}`}
               key={place.id}
               className="place-card">
               <div className="place-emoji">{place.image}</div>
@@ -34,4 +35,4 @@ function District() {
     </div>
   );
 }
-export default District;
+export default Category;

@@ -1,9 +1,10 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { districtsData } from '../../data.js';
+import { initialCategories } from '../../data.js';
+
 const Place = () => {
-  const { districtId, placeId } = useParams();
+  const { categoryId, placeId } = useParams();
   // Ищем район
-  const district = districtsData.find((d) => d.id === districtId);
+  const district = initialCategories.find((d) => d.id === categoryId);
   // Если район не найден - 404
   if (!district) {
     return <Navigate to="/404" replace />;
@@ -16,8 +17,8 @@ const Place = () => {
       <div className="place-not-found">
         <h2>Место не найдено</h2>
         <p>Извините, достопримечательность с таким названием не существует в этом районе.</p>
-        <Link to={`/districts/${districtId}`} className="back-button">
-          Вернуться к району
+        <Link to={`/categories/${categoryId}`} className="back-button">
+          Вернуться к категории
         </Link>
       </div>
     );
@@ -25,8 +26,8 @@ const Place = () => {
   return (
     <div className="place-page">
       <div className="place-header">
-        <Link to={`/districts/${districtId}`} className="back-link">
-          ← Назад к району
+        <Link to={`/categories/${categoryId}`} className="back-link">
+          ← Назад к достопримечательностям
         </Link>
       </div>
       <div className="place-detail">
@@ -35,8 +36,8 @@ const Place = () => {
         <p className="place-full-description">{place.description}</p>
         <div className="place-meta">
           <div className="meta-item">
-            <span className="meta-label">Район:</span>
-            <Link to={`/districts/${districtId}`} className="meta-value">
+            <span className="meta-label">Категория:</span>
+            <Link to={`/categories/${categoryId}`} className="meta-value">
               {district.name}
             </Link>
           </div>

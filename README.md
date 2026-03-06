@@ -1,16 +1,143 @@
-# React + Vite
+Вы создаете приложение-путеводитель(Travel Planner), где пользователь может не только просматривать информацию о местах, но и планировать свое посещение. У каждого места есть список задач (TODO), которые можно отметить выполненными.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Настройка маршрутизации:
+Главная (/) — приветствие и статистика
+Категории мест (/categories) — список категорий (парки, музеи, рестораны)
+Избранное (/favorites) — места, которые пользователь добавил в избранное
+О приложении (/about) — информация о приложении \*
 
-Currently, two official plugins are available:
+Категории и места:
+На странице категорий выведите список категорий. При клике на категорию открывается страница со списком мест в этой категории:
+/categories/:categoryId — места в категории
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Используйте useState для:
+Хранения данных о категориях и местах
+Добавления/удаления мест в избранное
+Состояния загрузки (loading)
 
-## React Compiler
+TODO-лист для каждого места:
+На странице конкретного места (/categories/:categoryId/places/:placeId) добавьте TODO-лист:
+Просмотр списка задач для этого места
+Добавление новой задачи (инпут + кнопка)
+Отметка задачи выполненной (чекбокс)
+Удаление задачи
+Счетчик выполненных/всех задач
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Загрузка данных:
+Показывайте сообщение "Загрузка..." (используя состояние loading)
+Через 1 секунду "загружайте" задачи для этого места (имитация API)
+Сохраняйте задачи в состояние
 
-## Expanding the ESLint configuration
+Технические требования:
+useState для хранения данных (категории, избранное, задачи, состояние загрузки)
+useEffect для имитации загрузки данных
+useParams для получения параметров из URL
+Link и NavLink для навигации
+Navigate для редиректов
+Страница 404 для несуществующих маршрутов
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+// Начальные данные
+const initialCategories = [
+{
+id: 'parks',
+name: 'Парки',
+icon: '🌳',
+places: [
+{
+id: 'gorky',
+name: 'Парк Горького',
+description: 'Центральный парк культуры и отдыха',
+image: '🌲',
+todos: [] // будут загружаться позже
+},
+{
+id: 'sokolniki',
+name: 'Сокольники',
+description: 'Большой парк для прогулок и спорта',
+image: '🍃',
+todos: []
+}
+]
+},
+{
+id: 'museums',
+name: 'Музеи',
+icon: '🏛️',
+places: [
+{
+id: 'tretyakov',
+name: 'Третьяковская галерея',
+description: 'Главный музей русского искусства',
+image: '🎨',
+todos: []
+}
+]
+},
+{
+id: 'restaurants',
+name: 'Рестораны',
+icon: '🍽️',
+places: [
+{
+id: 'pushkin',
+name: 'Кафе Пушкинъ',
+description: 'Исторический ресторан русской кухни',
+image: '🥟',
+todos: []
+}
+]
+}
+];
+// Данные для TODO (будут "загружаться" в useEffect)
+const todosData = {
+'gorky': [
+{ id: 1, text: 'Покататься на велосипеде', completed: false },
+{ id: 2, text: 'Покормить уток на пруду', completed: true },
+{ id: 3, text: 'Посетить Нехорошую квартиру', completed: false }
+],
+'sokolniki': [
+{ id: 1, text: 'Покататься на лыжах', completed: false },
+{ id: 2, text: 'Посетить розарий', completed: false }
+],
+'tretyakov': [
+{ id: 1, text: 'Посмотреть Черный квадрат', completed: false },
+{ id: 2, text: 'Купить сувениры', completed: true }
+],
+'pushkin': [
+{ id: 1, text: 'Попробовать борщ', completed: false },
+{ id: 2, text: 'Забронировать столик', completed: true },
+{ id: 3, text: 'Оставить чаевые', completed: false }
+]
+};
+
+Что должно работать:
+Навигация по категориям:
+Клик по категории → список мест
+Клик по месту → страница места с TODO-листом
+Избранное:
+На странице места есть кнопка "Добавить в избранное / Удалить из избранного"
+На странице /favorites отображаются все избранные места
+Состояние избранного хранится в useState
+TODO-лист:
+Добавление задач (инпут + Enter или кнопка)
+Чекбоксы для отметки выполнения
+Кнопка удаления задачи
+Прогресс-бар выполнения задач
+Загрузка данных:
+При переходе на страницу места показывается "Загрузка задач..."
+Через 1 секунду задачи появляются
+При смене места старые задачи очищаются, загружаются новые
+Счетчики на главной:
+Общее количество мест
+Количество избранных мест
+Количество выполненных задач (по всем местам)
+Дополнительные задания\*\*\*
+Сохранение в localStorage:
+Сохраняйте задачи и избранное в localStorage
+При загрузке страницы восстанавливайте данные
+Сортировка задач:
+Добавьте кнопки "Сначала активные" / "Сначала выполненные"
+Поиск:
+Добавьте поиск по задачам на странице места
+Статистика:
+На главной добавьте круговую диаграмму выполнения задач (можно использовать CSS)
