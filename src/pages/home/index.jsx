@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom';
 import './styles.css';
+import { initialCategories } from '../../data.js';
 
 function Home() {
+  const favoritePlaces = JSON.parse(localStorage.getItem('favoritePlaces')) || [];
+  const totalCompletedTasks = JSON.parse(localStorage.getItem('totalCompletedTasks')) || '';
+
   return (
     <div className="home">
       <div className="hero">
@@ -16,18 +20,22 @@ function Home() {
         <div className="features-grid">
           <div className="feature-card">
             <span className="feature-icon">🏛️</span>
-            <h3>Богатая история</h3>
-            <p>Город с вековой историей и уникальными памятниками архитектуры</p>
+            <h3>Общее количество мест</h3>
+            <p>
+              {initialCategories.reduce((sum, category) => {
+                return sum + category.places.length;
+              }, 0)}
+            </p>
           </div>
           <div className="feature-card">
             <span className="feature-icon">🌳</span>
-            <h3>Живописные парки</h3>
-            <p>Множество зеленых зон для отдыха и прогулок</p>
+            <h3>Количество избранных мест</h3>
+            <p>{favoritePlaces.length}</p>
           </div>
           <div className="feature-card">
             <span className="feature-icon">🎭</span>
-            <h3>Культурная жизнь</h3>
-            <p>Театры, музеи и выставки на любой вкус</p>
+            <h3>Количество выполненных задач</h3>
+            <p>{totalCompletedTasks}</p>
           </div>
         </div>
       </div>

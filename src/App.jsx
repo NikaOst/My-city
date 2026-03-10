@@ -6,6 +6,7 @@ import Categories from './pages/categories';
 import Category from './pages/category';
 import Place from './pages/place';
 import NotFound from './pages/notfound';
+import Favorites from './pages/favorites';
 
 function App() {
   return (
@@ -15,7 +16,7 @@ function App() {
         <Route path="categories" element={<Categories />} />
         <Route path="categories/:categoryId" element={<Category />} />
         <Route path="categories/:categoryId/places/:placeId" element={<Place />} />
-        <Route path="favorites" />
+        <Route path="favorites" element={<Favorites />} />
         <Route path="about" />
         <Route path="home" element={<Navigate to="/" replace />} />
         <Route path="*" element={<NotFound />} />

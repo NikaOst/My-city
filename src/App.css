@@ -72,7 +72,9 @@ body {
 .back-link:hover {
   text-decoration: underline;
 }
-.back-button {
+.back-button,
+.add-button,
+.delete-button {
   background-color: #3498db;
   color: white;
   border: none;
@@ -84,4 +86,9 @@ body {
 }
 .back-button:hover {
   background-color: #2980b9;
+}
+
+.place-buttons {
+  display: flex;
+  gap: 1rem;
 }
