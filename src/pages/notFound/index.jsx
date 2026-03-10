@@ -1,5 +1,10 @@
 import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+
 function NotFound() {
+  useEffect(() => {
+    document.title = 'Not Found';
+  }, []);
   return (
     <div className="not-found">
       <h1>404</h1>

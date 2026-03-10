@@ -13,9 +13,14 @@ function Layout() {
               Главная
             </NavLink>
             <NavLink
-              to="/districts"
+              to="/categories"
               className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-              Районы
+              Категории
+            </NavLink>
+            <NavLink
+              to="/favorites"
+              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+              Избранное
             </NavLink>
           </nav>
         </div>

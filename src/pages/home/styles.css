@@ -173,6 +173,9 @@
   padding: 2rem;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.place-detail .place-emoji-large,
+.place-detail h1 {
   text-align: center;
 }
 .place-emoji-large {
@@ -184,10 +187,16 @@
   margin-bottom: 1rem;
 }
 .place-full-description {
+  margin-bottom: 2rem;
+}
+.place-full-description,
+.add-task p {
   color: #666;
   line-height: 1.8;
-  margin-bottom: 2rem;
   text-align: left;
+}
+.add-task input {
+  align-self: flex-start;
 }
 .place-meta {
   border-top: 1px solid #eee;
@@ -288,4 +297,26 @@
 }
 .home-link:hover {
   background-color: #2980b9;
+}
+/* Tasks */
+.add-task {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.add-task input {
+  padding: 6px;
+}
+
+.add-task button {
+  width: 15%;
+  padding: 10px;
+}
+
+.add-task {
+  margin-bottom: 1rem;
+}
+
+.tasks-container {
+  margin-bottom: 2rem;
 }

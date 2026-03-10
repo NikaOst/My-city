@@ -1,13 +1,22 @@
 import { Link } from 'react-router-dom';
 import './styles.css';
+import { initialCategories } from '../../data.js';
+import { useEffect } from 'react';
+
 function Home() {
+  useEffect(() => {
+    document.title = 'Home';
+  }, []);
+  const favoritePlaces = JSON.parse(localStorage.getItem('favoritePlaces')) || [];
+  const totalCompletedTasks = JSON.parse(localStorage.getItem('totalCompletedTasks')) || '';
+
   return (
     <div className="home">
       <div className="hero">
         <h1>Добро пожаловать в наш город!</h1>
         <p>Откройте для себя удивительные места и достопримечательности</p>
-        <Link to="/districts" className="cta-button">
-          Исследовать районы →
+        <Link to="/categories" className="cta-button">
+          Исследовать достопримечательности →
         </Link>
       </div>
       <div className="features">
@@ -15,18 +24,22 @@ function Home() {
         <div className="features-grid">
           <div className="feature-card">
             <span className="feature-icon">🏛️</span>
-            <h3>Богатая история</h3>
-            <p>Город с вековой историей и уникальными памятниками архитектуры</p>
+            <h3>Общее количество мест</h3>
+            <p>
+              {initialCategories.reduce((sum, category) => {
+                return sum + category.places.length;
+              }, 0)}
+            </p>
           </div>
           <div className="feature-card">
             <span className="feature-icon">🌳</span>
-            <h3>Живописные парки</h3>
-            <p>Множество зеленых зон для отдыха и прогулок</p>
+            <h3>Количество избранных мест</h3>
+            <p>{favoritePlaces.length}</p>
           </div>
           <div className="feature-card">
             <span className="feature-icon">🎭</span>
-            <h3>Культурная жизнь</h3>
-            <p>Театры, музеи и выставки на любой вкус</p>
+            <h3>Количество выполненных задач</h3>
+            <p>{totalCompletedTasks}</p>
           </div>
         </div>
       </div>
