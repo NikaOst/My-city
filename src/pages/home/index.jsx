@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom';
 import './styles.css';
 import { initialCategories } from '../../data.js';
+import { useEffect } from 'react';
 
 function Home() {
+  useEffect(() => {
+    document.title = 'Home';
+  }, []);
   const favoritePlaces = JSON.parse(localStorage.getItem('favoritePlaces')) || [];
   const totalCompletedTasks = JSON.parse(localStorage.getItem('totalCompletedTasks')) || '';
 

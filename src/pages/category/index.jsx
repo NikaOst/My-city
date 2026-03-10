@@ -1,7 +1,12 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { initialCategories } from '../../data.js';
+import { useEffect } from 'react';
 
 function Category() {
+  useEffect(() => {
+    document.title = 'Places';
+  }, []);
+
   const { categoryId } = useParams();
   const category = initialCategories.find((category) => category.id === categoryId);
   return (

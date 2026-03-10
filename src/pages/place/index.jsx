@@ -7,12 +7,8 @@ const Place = () => {
   const { categoryId, placeId } = useParams();
   const [loading, setLoading] = useState(true);
   const [todos, setTodos] = useState(() => {
-    try {
-      const storedTodos = JSON.parse(localStorage.getItem('todos'));
-      return storedTodos ? storedTodos : todosData;
-    } catch {
-      return todosData;
-    }
+    const storedTodos = JSON.parse(localStorage.getItem('todos'));
+    return storedTodos ? storedTodos : todosData;
   });
   const [favoritePlaces, setFavoritePlaces] = useState(() => {
     return JSON.parse(localStorage.getItem('favoritePlaces')) || [];
@@ -27,6 +23,10 @@ const Place = () => {
       setLoading(false);
     }, 1000);
   }, [todos]);
+
+  useEffect(() => {
+    document.title = placeId.charAt(0).toUpperCase() + placeId.slice(1);
+  }, [placeId]);
 
   const isFavorite = favoritePlaces.includes(placeId);
   const currentTodos = todos[placeId] || [];
@@ -52,6 +52,7 @@ const Place = () => {
   }
   // Ищем место в районе
   const place = district.places.find((p) => p.id === placeId);
+
   // Если место не найдено - показываем сообщение
   if (!place) {
     return (

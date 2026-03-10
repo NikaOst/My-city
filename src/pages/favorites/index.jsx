@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom';
 import './styles.css';
 import { initialCategories } from '../../data.js';
+import { useEffect } from 'react';
 
 function Favorites() {
+  useEffect(() => {
+    document.title = 'Favorites';
+  }, []);
   const favoritePlaces = JSON.parse(localStorage.getItem('favoritePlaces')) || [];
   return (
     <div className="district-page">

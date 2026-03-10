@@ -1,8 +1,13 @@
 import { initialCategories } from '../../data';
 import './styles.css';
 import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
 
 function Categories() {
+  useEffect(() => {
+    document.title = 'Categories';
+  }, []);
+
   return (
     <div className="districts">
       <h1>Категории</h1>
